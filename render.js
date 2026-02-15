@@ -1233,7 +1233,7 @@ class ApiTestPopup {
 }
 
 // Initialize TranslationManager
-new TranslationManager();
+const translationManager = new TranslationManager();
 
 
 
