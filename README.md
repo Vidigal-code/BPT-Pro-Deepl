@@ -1,8 +1,8 @@
 # BPT-Pro-Deepl
 
-**BPT-Pro-Deepl** is an advanced text translation tool that utilizes the powerful DeepL translation API to
-provide high-quality translations. This project allows users to configure the API URL, set the desired target language,
-and quickly translate selected text on web pages with ease.
+**BPT-Pro-Deepl** is a browser extension (Chrome / Edge, Manifest V3) that translates the text you
+select on any web page using the [DeepL API](https://developers.deepl.com/docs). The translation is
+shown in a popup next to the content, in the language of your choice.
 
 ## Example
 
@@ -10,158 +10,132 @@ and quickly translate selected text on web pages with ease.
 
 ## Features
 
-- **API Configuration**: Configure the DeepL API URL and API key for seamless translation services.
-- **Multiple Language Support**: Translate text into a wide variety of languages supported by DeepL, including English,
-  German, Spanish, French, Dutch, Italian, Polish, Russian, Portuguese, and more.
-- **Popup Display**: Translations are displayed in an elegant popup window right after selecting text on a webpage.
-- **User-Friendly Interface**: The extension provides an intuitive interface to manage settings and customize the
-  translation experience for users.
+- **Translate on selection**: highlight text on a page and get the translation in a draggable popup.
+- **Language switcher**: change the target language directly in the popup to retranslate.
+- **API configuration**: set the DeepL API URL (Free or Pro) and your API key in the settings page.
+- **Connection test**: validate the configured credentials, or keep a list of endpoints and test
+  each one from the API Test Manager.
+- **Keyboard shortcuts**: configurable `Alt + key` shortcuts to control the plugin.
+- **Rate limiting**: at most 8 requests per minute are sent to the API.
 
 ## Installation
 
-### Steps to Install
-
-1. **Download or Clone the Repository**:
-    - You can either download the ZIP file of the repository or clone the repository using Git:
+1. **Clone the repository and build the extension** (requires [Node.js](https://nodejs.org/) 22+):
 
    ```bash
    git clone https://github.com/Vidigal-code/BPT-Pro-Deepl.git
+   cd BPT-Pro-Deepl
+   npm ci
+   npm run build
    ```
 
-2. **Load the Extension in Chrome or Edge**:
+   The extension is generated in the `dist/` folder.
+
+2. **Load the extension in Chrome or Edge**:
 
    ![Tutorial 1](https://github.com/Vidigal-code/BPT-Pro-Deepl/blob/main/example/tutorial-3.png?raw=true)
+   - Open the extensions page (`chrome://extensions` or `edge://extensions`).
+   - Enable **Developer Mode** (toggle in the top-right corner).
 
-    - Open your browser and go to the extensions page (`chrome://extensions` for Chrome or `edge://extensions` for
-      Edge).
-    - Enable **Developer Mode** (toggle in the top-right corner).
+   ![Tutorial 2](https://github.com/Vidigal-code/BPT-Pro-Deepl/blob/main/example/tutorial-0.png?raw=true)
+   - Click **Load Unpacked** and select the `dist/` folder.
 
-   ![Tutorial 1](https://github.com/Vidigal-code/BPT-Pro-Deepl/blob/main/example/tutorial-0.png?raw=true)
+   ![Tutorial 3](https://github.com/Vidigal-code/BPT-Pro-Deepl/blob/main/example/tutorial-1.png?raw=true)
 
-    - Click on **Load Unpacked** and select the folder where you downloaded or cloned the repository.
+3. **Configure the extension**:
+   - Click the extension icon in the browser toolbar.
+   - Enter the DeepL API URL and your API key. The URL must use HTTPS:
+     - Free plan: `https://api-free.deepl.com/v2/translate`
+     - Pro plan: `https://api.deepl.com/v2/translate`
+   - Select the target language and save.
+   - Get an API key by signing up at [DeepL](https://www.deepl.com/pro#developer).
 
-   ![Tutorial 1](https://github.com/Vidigal-code/BPT-Pro-Deepl/blob/main/example/tutorial-1.png?raw=true)
-
-4. **Configure the Extension**:
-    - Click on the extension icon in the browser toolbar.
-    - Enter the DeepL API URL and API key for the translation service.
-    - Select the target language for translation.
-    - API Test URL: [DeepL API Test](https://www.deepl.com/pro#developer)
-    - API Test Key: Obtain it by signing up on [DeepL Pro](https://www.deepl.com/pro).
-
-   ![Tutorial 1](https://github.com/Vidigal-code/BPT-Pro-Deepl/blob/main/example/example-2.png?raw=true)
-
-### Start Using
-
-Once configured, simply highlight text on any webpage, and the translation will appear in a popup.
+   ![Settings](https://github.com/Vidigal-code/BPT-Pro-Deepl/blob/main/example/example-2.png?raw=true)
 
 ## Usage
 
-1. **Select Text**: Highlight the text on a webpage.
-2. **Translation Popup**: The translation of the selected text will appear in a popup.
-3. **Close Popup**: Click the "X" button on the popup to close it.
-4. **Configure Settings**: If necessary, change the API URL, API key, or target language via the settings page.
-5. **Plugin Status**: Ensure the plugin is activated.
+1. Make sure the plugin status is **Active** (settings page or `Alt + A`).
+2. Highlight text on a web page: the translation appears in a popup.
+3. Use the selector in the popup to translate the same text into another language.
+4. Close the popup with the **×** button, or let it close by itself after 15 seconds.
 
-## Example Code
+### Keyboard shortcuts
 
-```javascript
-async function translateText(text, targetLanguage, apiUrl, apiKey) {
-    const response = await fetch(apiUrl, {
-        method: 'POST',
-        headers: {
-            'Authorization': `DeepL-Auth-Key ${apiKey}`,
-            'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-            text: [text],
-            target_lang: targetLanguage.toUpperCase(),
-        }),
-    });
+| Shortcut  | Action                                        |
+| --------- | --------------------------------------------- |
+| `Alt + A` | Activate the plugin                           |
+| `Alt + K` | Deactivate the plugin                         |
+| `Alt + G` | Toggle the plugin status                      |
+| `Alt + T` | Open the API Test Manager / test the settings |
 
-    if (!response.ok) {
-        const errorData = await response.text();
-        throw new Error(`API Error (${response.status}): ${errorData}`);
-    }
+The keys can be changed in the settings page.
 
-    const data = await response.json();
-    return data.translations[0]?.text || '';
-}
+## Development
+
+| Command                 | Description                                            |
+| ----------------------- | ------------------------------------------------------ |
+| `npm run build`         | Bundles the extension into `dist/`                     |
+| `npm run dev`           | Rebuilds on every change (with source maps)            |
+| `npm run typecheck`     | Type-checks the project                                |
+| `npm run lint`          | Runs ESLint                                            |
+| `npm run format`        | Formats the code with Prettier                         |
+| `npm test`              | Runs the test suite                                    |
+| `npm run test:coverage` | Runs the tests and writes the coverage report          |
+| `npm run check`         | Type-check, lint, format check and tests with coverage |
+
+### Project structure
+
+```
+assets/            Source of the extension icon (SVG)
+public/            Static files copied as-is to dist/ (manifest, icons)
+scripts/           Build script
+src/
+  background/      Service worker: rate limiting and calls to the DeepL API
+  content/         Content script: selection handling and in-page UI
+  popup/           Settings page shown from the toolbar icon
+  shared/          Settings, message contracts and helpers used by all parts
+tests/             Test suite, mirroring the src/ layout
 ```
 
+The API key never leaves the extension storage and the service worker: pages and the content script
+only ask the background to translate.
 
-To implement the keyboard shortcuts you mentioned in your code (`Alt + A` to activate the plugin, `Alt + K` to deactivate the plugin, `Alt + G` to toggle the plugin status, and `Alt + T` to test or open the test connection menu), you can modify the existing `setupKeyboardShortcuts` function. Here’s the updated version of the code with these specific shortcuts added:
+### Code quality analysis
 
-```javascript
-/**
- * Sets up keyboard shortcuts to activate/deactivate the plugin, test connection, and toggle the plugin status.
- */
-setupKeyboardShortcuts() {
-    document.addEventListener('keydown', (event) => {
-        if (event.altKey) {
-            switch (event.key.toUpperCase()) {
-                case 'A': // Alt + A to activate the plugin
-                    this.togglePluginStatus(true);
-                    break;
-                case 'K': // Alt + K to deactivate the plugin
-                    this.togglePluginStatus(false);
-                    break;
-                case 'G': // Alt + G to toggle the plugin status (activate if deactivated, deactivate if active)
-                    event.preventDefault();
-                    this.togglePluginStatus();
-                    break;
-                case 'T': // Alt + T to open the test connection menu
-                    event.preventDefault();
-                    const apiTestPopup = new ApiTestPopup();
-                    apiTestPopup.createApiTestListPopup();
-                    break;
-                default:
-                    break;
-            }
-        }
-    });
-}
+The project is configured for [SonarQube](https://www.sonarsource.com/products/sonarqube/). With the
+server address and a token available in the environment, run:
+
+```bash
+npm run test:coverage
+SONAR_HOST_URL=<server-url> SONAR_TOKEN=<token> npm run sonar
 ```
-
-### Explanation of the Key Shortcuts:
-1. **Alt + A**: Activates the plugin (calls `togglePluginStatus(true)`).
-2. **Alt + K**: Deactivates the plugin (calls `togglePluginStatus(false)`).
-3. **Alt + G**: Toggles the plugin status. If it is active, it will deactivate it; if it is inactive, it will activate it (calls `togglePluginStatus()`).
-4. **Alt + T**: Opens the test connection menu by calling the `ApiTestPopup` constructor and its `createApiTestListPopup` method.
-
-This will allow users to control the plugin's activation and deactivation with keyboard shortcuts, providing a more seamless user experience. Make sure that the `togglePluginStatus` function and `ApiTestPopup` class are properly implemented in your project for this to work correctly.
 
 ## Technologies Used
 
-- **HTML**: Used to create the extension’s settings page and popup.
-- **CSS**: Used to style and create a responsive interface for the extension.
-- **JavaScript**: Handles the logic for translating selected text and manages the interactions between the extension and
-  the browser.
-- **Chrome/Edge Extension APIs**: Manages the browser’s communication with the extension, stores settings, and handles
-  popup interactions.
+- **TypeScript** with strict type checking
+- **Chrome Extension APIs** (Manifest V3)
+- **esbuild** for bundling
+- **Vitest** and **jsdom** for testing
+- **ESLint** and **Prettier** for code quality
 
-# License
+The previous JavaScript implementation is kept in the
+[`legacy/javascript`](https://github.com/Vidigal-code/BPT-Pro-Deepl/tree/legacy/javascript) branch.
+
+## License
 
 This project is licensed under the **MIT License**.
 
-See the [LICENSE](https://github.com/Vidigal-code/BPT-Pro-Deepl/blob/main/License.mit) file for more details.
-
----
+See the [LICENSE](https://github.com/Vidigal-code/BPT-Pro-Deepl/blob/main/License.mit) file for more
+details.
 
 ## Credits
 
 - **Creator**: Kauan Vidigal
 - **Translation API**: [DeepL](https://www.deepl.com/)
-- **Contributions**: Contributions are welcome! Feel free to fork the repository, open an issue, or submit a pull
-  request for improvements or new features.
+- **Contributions**: Contributions are welcome! Feel free to fork the repository, open an issue, or
+  submit a pull request for improvements or new features.
 
 ## Links
 
-- [DeepL API Documentation](https://www.deepl.com/docs-api)
-- [DeepL API GitHub](https://github.com/DeepLcom/deepl-node)
-
----
-
-Feel free to modify and enhance this project to suit your needs!
-
-
+- [DeepL API Documentation](https://developers.deepl.com/docs)
+- [Chrome Extensions Documentation](https://developer.chrome.com/docs/extensions)

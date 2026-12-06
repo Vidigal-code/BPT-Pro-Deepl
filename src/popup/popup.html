@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DeepL Translator Settings</title>
+    <link rel="stylesheet" href="popup.css" />
+    <script src="popup.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <h1>DeepL Translator</h1>
+
+      <form id="settingsForm" novalidate>
+        <label for="languageSelect">Target language</label>
+        <select id="languageSelect"></select>
+
+        <label for="apiUrl">API URL</label>
+        <input type="url" id="apiUrl" placeholder="Enter DeepL API URL" autocomplete="off" />
+
+        <label for="apiKey">API Key</label>
+        <input type="password" id="apiKey" placeholder="Enter DeepL API Key" autocomplete="off" />
+
+        <fieldset class="shortcut-settings">
+          <legend>Keyboard shortcuts (Alt +)</legend>
+
+          <label for="shortcutActivate">Activate plugin</label>
+          <input type="text" id="shortcutActivate" maxlength="1" />
+
+          <label for="shortcutDeactivate">Deactivate plugin</label>
+          <input type="text" id="shortcutDeactivate" maxlength="1" />
+
+          <label for="shortcutTestConnection">Test connection</label>
+          <input type="text" id="shortcutTestConnection" maxlength="1" />
+
+          <label for="shortcutToggle">Toggle plugin status</label>
+          <input type="text" id="shortcutToggle" maxlength="1" />
+        </fieldset>
+
+        <div class="button-group">
+          <button type="submit" id="saveButton">Save Settings</button>
+          <button type="button" id="testConnectionButton">Test Connection</button>
+        </div>
+      </form>
+
+      <button type="button" id="togglePluginButton" aria-pressed="false">
+        Plugin Status: Inactive
+      </button>
+
+      <output id="status" class="status"></output>
+
+      <footer>
+        <p>
+          Created by
+          <a
+            href="https://github.com/Vidigal-code/BPT-Pro-Deepl"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Kauan Vidigal</a
+          >
+        </p>
+        <p>
+          Translation API by
+          <a href="https://developers.deepl.com/docs" target="_blank" rel="noopener noreferrer"
+            >DeepL</a
+          >
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>

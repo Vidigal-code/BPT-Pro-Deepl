@@ -1,0 +1,5 @@
+dist/
+coverage/
+.scannerwork/
+package-lock.json
+example/
